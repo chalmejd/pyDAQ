@@ -4,6 +4,5 @@ from ..base_importer import BaseImporter
 
 class MDFImporter(BaseImporter):
     def load(self, file_path: str) -> pd.DataFrame:
-        mdf = MDF(file_path)
-        df = mdf.to_dataframe()
-        return df
+        with MDF(file_path) as mdf:
+            return mdf.to_dataframe()

@@ -1,3 +1,5 @@
+import os
+
 from .utils.file_utils import detect_importer
 from .importers.mdf_importer import MDFImporter
 from .importers.tdms_importer import TDMSImporter
@@ -9,7 +11,8 @@ from .importers.xdf_importer import XDFImporter
 
 
 class DAQReader:
-    def __init__(self, file_path: str):
+    def __init__(self, file_path: str | os.PathLike):
+        file_path = os.fspath(file_path)  # accept pathlib.Path too
         self.file_path = file_path
         importer_class = detect_importer(file_path)
 
