@@ -30,5 +30,5 @@ class CANImporter(BaseImporter):
 
     def _load_can_log(self, file_path: str):
         """Load messages from an ASC or BLF log file using python-can."""
-        with can.BLFReader(file_path) if file_path.endswith(".blf") else can.ASCReader(file_path) as log:
+        with can.BLFReader(file_path) if file_path.lower().endswith(".blf") else can.ASCReader(file_path) as log:
             return list(log)
